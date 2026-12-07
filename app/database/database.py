@@ -78,6 +78,25 @@ def _add_missing_columns(conn: Connection) -> list[str]:
     return added
 
 
+def _enable_row_level_security(conn: Connection) -> list[str]:
+    """Turn on row-level security for every model table (Postgres only).
+
+    Production is Supabase, whose Data API lets the ``anon`` / ``authenticated``
+    roles query ``public`` tables, and new tables are granted to them by default.
+    The bot connects as ``postgres`` (BYPASSRLS), so RLS with no policies blocks
+    only those Data API roles. ``guild_configs`` holds other factions' API keys,
+    so a table must never be left open. Idempotent; names come from our models.
+    """
+    if conn.dialect.name != "postgresql":
+        return []
+    quote = conn.dialect.identifier_preparer.quote
+    locked: list[str] = []
+    for table in Base.metadata.sorted_tables:
+        conn.execute(text(f"ALTER TABLE {quote(table.name)} ENABLE ROW LEVEL SECURITY"))
+        locked.append(table.name)
+    return locked
+
+
 class Database:
     """Owns the async engine + session factory for one application instance."""
 
@@ -122,6 +141,9 @@ class Database:
         async with self._engine.begin() as conn:
             await conn.run_sync(Base.metadata.create_all)
             added = await conn.run_sync(_add_missing_columns)
+            locked = await conn.run_sync(_enable_row_level_security)
+        if locked:
+            logger.info("database.rls_enabled", tables=len(locked))
         for column in added:
             logger.info("database.column_added", column=column)
         scheme = self._settings.database_url.split(":", 1)[0]

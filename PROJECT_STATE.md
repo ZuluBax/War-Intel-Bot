@@ -956,7 +956,7 @@ Cloudflare scaffolding (`wrangler.jsonc`, `worker/`, `package.json`,
 `node_modules/`) removed; the Cloudflare Worker + its secrets that had been
 created were deleted (`wrangler delete --name torn-war-intelligence-bot`).
 
-**Database: Supabase project `torn-war-intelligence` (ref `ueotecutycgbamikplew`,
+**Database: Supabase project `torn-war-intelligence` (ref `<SUPABASE_REF>`,
 `eu-central-1`)** — org "<owner>'s Org", free tier, Data API disabled on
 purpose (the bot talks to Postgres directly via `asyncpg`, never needs
 Supabase's REST layer, so there's no reason to expose one). Connection uses
