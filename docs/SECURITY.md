@@ -38,4 +38,4 @@ Last full pass: 2026-12-07. The bot is a Discord bot running in Docker on the Pi
 - Bot after the database change: container up, the 15-second and 1-minute jobs kept finishing successfully, no errors in the logs.
 - Tests: 570 passed (567 existing plus 3 new in `tests/test_database_rls.py`); ruff and mypy clean.
 - pip-audit after the update: no known vulnerabilities.
-- Not yet done: the code and library changes aren't committed or deployed to the Pi. The database lock is already live and doesn't need a deploy.
+- Deployed to the Pi 2026-12-07 (commit 9bf0786): startup logged `database.rls_enabled`, `database.schema_ready`, `discord.ready` and `discord.global_commands_synced`, no errors, aiohttp 3.14.5 in the container.
