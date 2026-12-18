@@ -12,6 +12,9 @@ from __future__ import annotations
 class TornAPIError(Exception):
     """Base class for all Torn API errors. Never contains the API key."""
 
+    #: Torn's own numeric error code, when the error came from Torn's JSON body.
+    code: int | None = None
+
 
 class TornAPIAuthError(TornAPIError):
     """Codes 1, 2, 10, 13, 18: key missing / invalid / disabled / paused / owner in fedjail."""
@@ -60,7 +63,14 @@ _ERROR_CODE_MAP: dict[int, type[TornAPIError]] = {
 
 RETRYABLE: tuple[type[TornAPIError], ...] = (TornAPITransientError,)
 
+# Torn's API terms say a key Torn rejects or disables must be removed, not sent again: 1 empty,
+# 2 incorrect, 13 disabled (owner inactive over 7 days), 18 paused by the owner. Code 10 (owner in
+# federal jail) is temporary, so that key is kept.
+DEAD_KEY_CODES: frozenset[int] = frozenset({1, 2, 13, 18})
+
 
 def error_for_code(code: int, message: str) -> TornAPIError:
     error_type = _ERROR_CODE_MAP.get(code, TornAPIRequestError)
-    return error_type(f"Torn API error {code}: {message}")
+    error = error_type(f"Torn API error {code}: {message}")
+    error.code = code
+    return error

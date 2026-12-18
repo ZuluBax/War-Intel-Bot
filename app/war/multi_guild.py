@@ -21,6 +21,7 @@ from enum import StrEnum
 from app.config.guild_config import GuildConfigService, ResolvedGuildConfig
 from app.config.settings import Settings
 from app.database.database import Database
+from app.discord.embeds import base_embed
 from app.discord.gateway import GuildGateway
 from app.discord.war_channels import WarBoard, WarChannelManager, WarLogBoard
 from app.discord.war_publish import DiscordWarPublisher
@@ -29,6 +30,7 @@ from app.ffscouter.errors import FFScouterError
 from app.services.rate_limiter import FFSCOUTER_RATE_LIMIT, AsyncRateLimiter
 from app.torn.attacks import AttackService
 from app.torn.client import TornClient
+from app.torn.errors import DEAD_KEY_CODES, TornAPIAuthError
 from app.torn.faction import FactionService
 from app.torn.warfare import WarfareService
 from app.utils.logging import get_logger
@@ -136,6 +138,14 @@ class MultiGuildWarRunner:
             try:
                 async with self._lock_for(cfg.guild_id):
                     await self._manager_for(cfg).tick()
+            except TornAPIAuthError as exc:
+                if not await self._drop_dead_key(cfg, exc):
+                    logger.error(
+                        "multi_guild.tick_failed",
+                        guild_id=cfg.guild_id,
+                        error_type=type(exc).__name__,
+                        detail=str(exc),
+                    )
             except Exception as exc:  # one server's failure must not stop the rest
                 logger.error(
                     "multi_guild.tick_failed",
@@ -143,6 +153,46 @@ class MultiGuildWarRunner:
                     error_type=type(exc).__name__,
                     detail=str(exc),
                 )
+
+    async def _drop_dead_key(self, cfg: ResolvedGuildConfig, exc: TornAPIAuthError) -> bool:
+        """Remove a server's Torn key when Torn says it is wrong, disabled or paused.
+
+        Torn's API terms require this: repeated requests with a dead key can get the bot's
+        IP address banned, which would stop every server. Returns True if it was removed.
+        """
+        if exc.code not in DEAD_KEY_CODES:
+            return False
+        await self._guild_config.reject_torn_key(cfg.guild_id, code=exc.code)
+        await self._tell_server_key_removed(cfg, exc.code)
+        return True
+
+    async def _tell_server_key_removed(self, cfg: ResolvedGuildConfig, code: int | None) -> None:
+        """Best effort: say why the bot has gone quiet. A failure here never matters more
+        than the key being gone, so it is only logged."""
+        if cfg.war_room_channel_id is None:
+            return
+        reason = {
+            1: "no key was sent",
+            2: "it isn't a valid key",
+            13: "it was disabled because its owner hasn't been on Torn for over 7 days",
+            18: "its owner has paused it",
+        }.get(code or 0, "Torn rejected it")
+        embed = base_embed(
+            "Torn key removed",
+            description=(
+                f"Torn rejected this server's API key ({reason}), so the bot has removed it "
+                "and stopped asking Torn for data. A server admin can add a working key with "
+                "`/setup torn-key`."
+            ),
+        )
+        try:
+            await self._make_gateway(cfg.guild_id).send_embeds(cfg.war_room_channel_id, [embed])
+        except Exception as exc:
+            logger.warning(
+                "multi_guild.key_removed_notice_failed",
+                guild_id=cfg.guild_id,
+                error_type=type(exc).__name__,
+            )
 
     async def refresh_tick(self, *, include_stats: bool) -> None:
         """Periodic roster/stats/status refresh for every ready server (Phase 5)."""
@@ -158,6 +208,15 @@ class MultiGuildWarRunner:
             try:
                 async with lock:
                     await self._manager_for(cfg).refresh_active(include_stats=include_stats)
+            except TornAPIAuthError as exc:
+                if not await self._drop_dead_key(cfg, exc):
+                    logger.error(
+                        "multi_guild.refresh_failed",
+                        guild_id=cfg.guild_id,
+                        include_stats=include_stats,
+                        error_type=type(exc).__name__,
+                        detail=str(exc),
+                    )
             except Exception as exc:  # one server's failure must not stop the rest
                 logger.error(
                     "multi_guild.refresh_failed",

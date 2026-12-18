@@ -67,6 +67,21 @@ class GuildConfigService:
             session.add(cfg)
         logger.info("guild_config.torn_key_set", guild_id=guild_id)
 
+    async def reject_torn_key(self, guild_id: int, *, code: int) -> None:
+        """Forget a Torn key that Torn has rejected, disabled or paused.
+
+        With no key the server is no longer "ready", so the bot stops asking Torn for it.
+        An admin adds a working key with ``/setup torn-key``. Only the Torn error code is
+        logged, never the key.
+        """
+        async with self._db.session() as session:
+            cfg = await session.get(GuildConfig, guild_id)
+            if cfg is None:
+                return
+            cfg.torn_api_key_enc = None
+            session.add(cfg)
+        logger.warning("guild_config.torn_key_rejected", guild_id=guild_id, torn_error_code=code)
+
     async def set_ffscouter_key(
         self, guild_id: int, key: str | None, *, by: int | None
     ) -> None:

@@ -1285,3 +1285,9 @@ at history — is functionally done. What's left before this is genuinely
 "done" is exercising all of it against live Discord/Torn/FFScouter (the
 operator's test server still isn't invited) and clearing the Railway
 deployment blocker above.
+
+## 2026-12-18: dead Torn keys are now removed (NOT yet committed or deployed)
+- **Why:** Torn's API terms say a key Torn rejects or disables must be removed, and repeated requests with a dead key can get the bot's IP banned (which would stop every server). The bot classified auth errors but nothing acted on them, so a dead key was sent every poll.
+- **What:** `TornAPIError` now carries Torn's numeric `code`. `MultiGuildWarRunner` catches `TornAPIAuthError` in `tick` and `refresh_tick`; for codes 1, 2, 13 and 18 (`DEAD_KEY_CODES`) it calls `GuildConfigService.reject_torn_key` (clears the encrypted key, so the server is no longer "ready") and posts a "Torn key removed" notice in the server's war room if one is set. Code 10 (federal jail) and other errors keep the key.
+- **Tests:** 9 new tests in `tests/test_multi_guild.py`. Full suite 584 passed, mypy and ruff clean (`ruff format --check` already reported 35 files before this change; untouched).
+- **To do:** commit, then deploy only when the owner says so. Also still open from the audit: show the five-field key table at `/setup torn-key`, and add the table to TERMS_OF_SERVICE.md.
