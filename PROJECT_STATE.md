@@ -1291,3 +1291,9 @@ deployment blocker above.
 - **What:** `TornAPIError` now carries Torn's numeric `code`. `MultiGuildWarRunner` catches `TornAPIAuthError` in `tick` and `refresh_tick`; for codes 1, 2, 13 and 18 (`DEAD_KEY_CODES`) it calls `GuildConfigService.reject_torn_key` (clears the encrypted key, so the server is no longer "ready") and posts a "Torn key removed" notice in the server's war room if one is set. Code 10 (federal jail) and other errors keep the key.
 - **Tests:** 9 new tests in `tests/test_multi_guild.py`. Full suite 584 passed, mypy and ruff clean (`ruff format --check` already reported 35 files before this change; untouched).
 - **To do:** commit, then deploy only when the owner says so. Also still open from the audit: show the five-field key table at `/setup torn-key`, and add the table to TERMS_OF_SERVICE.md.
+
+## 2026-12-18 (later): key-use table for Torn's API terms (NOT yet committed or deployed)
+- **Why:** Torn's API terms say wherever a key is entered, the tool must show how it is used in five fields (Data Storage, Data Sharing, Purpose of Use, Key Storage & Sharing, Key Access Level).
+- **What:** new `app/discord/api_terms.py` holds the table. New `/setup terms` command shows it (ephemeral). `/setup torn-key` now points to it in its description, and repeats the table when a key is saved. `/setup show` for an unconfigured server says to read `/setup terms` first. `TERMS_OF_SERVICE.md` section 3a carries the same table. Keep all three in step with `PRIVACY_POLICY.md`.
+- **Tests:** `tests/test_api_terms.py` (6 tests: five labels, truthful content, Discord length limits for the embed and for every setup command description, `/setup terms` exists and `/setup torn-key` points to it, ToS carries the table). Full suite 590 passed; ruff and mypy clean.
+- **To do:** commit, then deploy only when the owner says so. New slash commands appear after the bot syncs its commands on restart.

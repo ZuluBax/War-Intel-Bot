@@ -165,7 +165,12 @@ class GuildConfigService:
         """Human-readable view for ``/setup show`` — keys are redacted."""
         cfg = await self._db_get(guild_id)
         if cfg is None:
-            return {"status": "not configured — run /setup faction and /setup torn-key"}
+            return {
+                "status": (
+                    "not configured — read /setup terms, then run /setup faction "
+                    "and /setup torn-key"
+                )
+            }
         return {
             "status": "active" if cfg.active else "disabled",
             "torn_faction_id": str(cfg.torn_faction_id) if cfg.torn_faction_id else "—",

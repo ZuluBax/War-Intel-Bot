@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 import discord
 from discord import app_commands
 
+from app.discord.api_terms import add_terms_fields, torn_key_terms_embed
 from app.discord.embeds import base_embed
 from app.discord.permissions import requires_admin
 from app.discord.war_channels import CHANNEL_LAYOUT
@@ -109,9 +110,11 @@ def register_setup(bot: TornWarIntelBot) -> None:
         return bot.services.guild_config
 
     @setup.command(
-        name="torn-key", description="Set this server's Torn API key (validated, kept private)."
+        name="torn-key", description="Set the Torn API key. Read /setup terms first."
     )
-    @app_commands.describe(key="A Limited-access Torn API key from a faction member.")
+    @app_commands.describe(
+        key="A Limited-access Torn API key. See /setup terms for how it is used."
+    )
     @requires_admin()
     async def setup_torn_key(interaction: discord.Interaction, key: str) -> None:
         guild_id, user_id = ctx(interaction)
@@ -124,9 +127,11 @@ def register_setup(bot: TornWarIntelBot) -> None:
             return
         await cfg().set_torn_key(guild_id, key.strip(), by=user_id)
         await interaction.followup.send(
-            embed=base_embed(
-                "Torn key saved",
-                description=f"Validated — key owner is **{detail}**. Stored encrypted.",
+            embed=add_terms_fields(
+                base_embed(
+                    "Torn key saved",
+                    description=f"Validated — key owner is **{detail}**. Stored encrypted.",
+                )
             ),
             ephemeral=True,
         )
@@ -306,6 +311,13 @@ def register_setup(bot: TornWarIntelBot) -> None:
         await interaction.response.send_message(
             embed=base_embed("Updated", description=msg), ephemeral=True
         )
+
+    @setup.command(
+        name="terms", description="How the bot uses your Torn API key (Torn's API terms)."
+    )
+    @requires_admin()
+    async def setup_terms(interaction: discord.Interaction) -> None:
+        await interaction.response.send_message(embed=torn_key_terms_embed(), ephemeral=True)
 
     @setup.command(name="show", description="Show this server's configuration (keys redacted).")
     @requires_admin()

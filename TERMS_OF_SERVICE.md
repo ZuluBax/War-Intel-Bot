@@ -36,6 +36,22 @@ sponsored by Torn City / Chedburn Ltd or by FFScouter. "Torn" and "FFScouter"
 are the property of their respective owners. Your use of those services through
 the bot is also governed by their own terms.
 
+## 3a. How the bot uses your Torn API key
+
+Torn's API terms ask every tool that takes an API key to say how it is used. The bot shows the same
+table when you run `/setup terms` (read it before `/setup torn-key`), and again when your key is saved.
+
+| | |
+|---|---|
+| Data Storage | Persistent - until this server is removed. `/setup disable` stops all processing, and the bot's operator can delete your stored data on request. |
+| Data Sharing | Faction. War information is posted in this Discord server's channels, so everyone who can see them can read it. The bot's operator can also access the stored data. Nobody else. |
+| Purpose of Use | Competitive advantage. Ranked-war intelligence for your faction: the enemy roster, their status and strength estimates. |
+| Key Storage & Sharing | Stored remotely securely (encrypted) / Used only for automation. The key is sent only to Torn and is never logged. An optional FFScouter key is separate: it goes only to FFScouter, along with the Torn IDs of opposing players. |
+| Key Access Level | Limited. A Limited Access key (or a narrowly scoped Custom key) is enough. |
+
+If Torn rejects, disables or pauses a key, the bot removes it and stops asking Torn for data for that
+server, and says so in the server's war room. A server admin can add a working key with `/setup torn-key`.
+
 ## 4. No automation of gameplay
 
 The bot never performs any in-game action in Torn. It only reads data via the
