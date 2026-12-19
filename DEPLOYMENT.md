@@ -243,39 +243,30 @@ The schema is currently created from the ORM on startup (new tables/columns are
 added automatically; destructive changes are not). Once Alembic migrations exist
 (see `migrations/`), run `docker compose exec bot alembic upgrade head` instead.
 
-## Option C — Raspberry Pi, keeping the Supabase database (current production)
+## Option C — Raspberry Pi (current production)
 
-Since 10 Nov 2026 the bot runs on a Raspberry Pi 5 (64-bit Raspberry Pi OS)
-instead of Railway (Railway's free plan ran out of usage and stopped it).
-Same Docker image as A/B, but `docker-compose.pi.yml` runs **only the bot** and
-uses the existing Supabase `DATABASE_URL`, so every server's `/setup`, war
-history and spy reports carry over. Install Docker as in Option B first.
+The bot and its own Postgres 17 both run on a Raspberry Pi 5 (64-bit Raspberry
+Pi OS) using `docker-compose.pi.yml`, at no cost. No database port is published.
+Until 19 Dec 2026 the database was on Supabase, whose free plan pauses quiet
+projects. Install Docker as in Option B first.
 
-**Never run two copies at once** (Pi + Railway, or two Pis): both would post
-every board and log message. Railway's deployments are all removed; leave them so.
+**Never run two copies at once**: both would post every board and log message.
 
-### `.env` on the Pi
+### `.env` on the Pi (mode 600)
 
-Same four secrets as Railway. `CONFIG_ENCRYPTION_KEY` **must** be the original
-key or the bot refuses to start (`crypto.key_mismatch`). To build it from
-Railway without printing any value (dev machine, in the repo folder):
+- `DISCORD_TOKEN`, `FFSCOUTER_API_KEY`
+- `CONFIG_ENCRYPTION_KEY`: **must** be the original key or the bot refuses to
+  start (`crypto.key_mismatch`). Keep a copy in a password manager.
+- `POSTGRES_PASSWORD`: generate with `openssl rand -hex 24`. It only takes
+  effect when the database volume is first created.
+- `DATABASE_URL=postgresql+asyncpg://torn:<POSTGRES_PASSWORD>@postgres:5432/torn_war_intel`
 
-```bash
-railway variable list --kv | grep -E '^(DISCORD_TOKEN|CONFIG_ENCRYPTION_KEY|DATABASE_URL|FFSCOUTER_API_KEY)=' > .env.pi
-```
+### Start and update
 
-`.env.pi` is git-ignored. Keep a copy of `CONFIG_ENCRYPTION_KEY` in a password
-manager: once Railway is gone, the Pi's `.env` is the only other place it lives.
-
-### Copy the code and secrets, then start
-
-From the dev machine (only git-tracked files are sent — not `.venv`, `.env`,
-or the local database):
+From the dev machine (only git-tracked files are sent):
 
 ```bash
 git archive main | ssh <user>@<pi> "mkdir -p ~/torn-war-intelligence && tar -x -C ~/torn-war-intelligence"
-scp .env.pi <user>@<pi>:~/torn-war-intelligence/.env
-ssh <user>@<pi> "chmod 600 ~/torn-war-intelligence/.env"
 ```
 
 On the Pi:
@@ -290,20 +281,32 @@ Expect `database.schema_ready`, `scheduler.started`, `discord.ready`
 (with your real `guilds=N`), `discord.global_commands_synced`, and **no**
 `crypto.key_mismatch`.
 
-### Updating
+### Backups
 
-Re-run the `git archive ... | ssh ...` line (it overwrites the code, not
-`.env`), then on the Pi `docker compose -f docker-compose.pi.yml up -d --build`.
+`deploy/backup-db.sh` writes `~/db-backups/war-bot-<date>.dump` and keeps 14
+days. Schedule it with `crontab -e`:
+
+```
+30 4 * * * $HOME/torn-war-intelligence/deploy/backup-db.sh >>$HOME/db-backups/backup.log 2>&1
+```
+
+The backups sit on the same SD card as the database, so copy them elsewhere now
+and then. A dump does **not** contain `CONFIG_ENCRYPTION_KEY`; without it the
+saved Torn keys can't be read.
+
+Restore into an empty database (stop the bot first):
+
+```bash
+docker compose -f docker-compose.pi.yml stop bot
+docker compose -f docker-compose.pi.yml exec -T postgres pg_restore -U torn -d torn_war_intel --clean --if-exists < ~/db-backups/war-bot-<date>.dump
+docker compose -f docker-compose.pi.yml start bot
+```
 
 ### Notes
 
 - Restarts by itself after a crash or a reboot (`restart: unless-stopped`);
   Docker starts on boot by default on Raspberry Pi OS.
 - Container logs are capped at 3 × 10 MB so they can't fill the SD card.
-- Supabase's free tier pauses a project after ~a week of no activity. While
-  the bot runs it is never idle; after a long outage, restore it from the
-  Supabase dashboard first or startup fails to connect.
-- Backups: the data is still in Supabase (see Option A → Backups).
 
 ## Troubleshooting
 

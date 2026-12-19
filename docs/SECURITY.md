@@ -1,6 +1,6 @@
 # Security review
 
-Last full pass: 2026-12-07. The bot is a Discord bot running in Docker on the Pi, with its database on Supabase. It has no website, no logins of its own, no payments and no open ports, so several web-app checks don't apply (marked N/A).
+Last full pass: 2026-12-07. The bot is a Discord bot running in Docker on the Pi, with its database in a second container on the Pi (moved from Supabase on 2026-12-19; no database port published, password only in the Pi's `.env`, nightly backup with one tested restore). Supabase notes below describe the old database, which is kept for now as a spare copy. It has no website, no logins of its own, no payments and no open ports, so several web-app checks don't apply (marked N/A).
 
 | # | Check | Status | Notes |
 |---|---|---|---|

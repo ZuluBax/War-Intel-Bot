@@ -3,6 +3,17 @@
 Shared source of truth. Read before starting work; update on any milestone or
 architectural change.
 
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
+
 ## Status: LIVE on Raspberry Pi 5 (since 2026-11-10 08:47 UTC, commit at `master` 10 Nov) — Railway retired
 
 - **Where:** `<user>@<pi-host>` (Pi 5, Debian 13 trixie, aarch64; IP changes,
@@ -164,6 +175,17 @@ mid-war. Deploy after the war (or when the owner says). 524 tests pass, ruff + m
   from a member whose nickname has `[ID]`.
 - **Not done:** in-house estimator design note (deferred by the owner's scope pick).
 
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
+
 ## Status: LIVE on Railway (deployed 2026-10-09 08:21 UTC, deployment 72778fa4, commits 3542e38 + b7dddaa) — 403 back-off + enemy overdose tracking
 
 - **Deploy check (08:21-08:22 UTC):** clean start, `overdoses` table created, commands synced
@@ -199,6 +221,17 @@ mid-war. Deploy after the war (or when the owner says). 524 tests pass, ruff + m
   **Not caught:** overdoses that don't hospitalise (Ecstasy). Optional later: Torn
   personal-stats `overdosed` counter (unverified key; ~1 call per enemy per check).
 
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
+
 ## Status: LIVE on Railway (deployed 2026-10-01 19:54 UTC, deployment 1c99e9dd, commit df91314) — `/setup board`: bring-your-own channels, no Manage Channels
 
 - **Deploy check:** clean start, schema ready (new table created), `/setup board` synced to
@@ -228,6 +261,17 @@ mid-war. Deploy after the war (or when the owner says). 524 tests pass, ruff + m
 - **Faction A switch-over:** they can do it mid-war; boards not moved yet keep posting in
   #war-utilities. Old posts there stop updating — delete by hand.
 
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
+
 ## Status: LIVE on Railway (deployed 2026-10-01 18:24 UTC, deployment c3de62eb, commit e94a475) — duplicate #war-information channels fixed
 
 - **Incident (test server, guild <TEST_GUILD_ID>, war row 3, 1 Oct):** a new
@@ -247,6 +291,17 @@ mid-war. Deploy after the war (or when the owner says). 524 tests pass, ruff + m
   refresh for those boards in single-channel mode. Not decided. **-> Resolved 9 Oct by Faction A
   moving to `/setup board` (see top entry).**
 
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
+
 ## Status: LIVE on Railway (deployed 2026-09-29 19:28 UTC, deployment fad60977, commit 8ad69e8) — flights out listed under their destination country
 
 - **Why:** owner wants each ABROAD country to also show who is on the way there.
@@ -257,6 +312,17 @@ mid-war. Deploy after the war (or when the owner says). 524 tests pass, ruff + m
   happen with Torn's text today). Picker counts + private country view include flyers.
   INCOMING (-> Torn) unchanged.
 - **Deploy check (19:28 UTC):** clean start, boards published in both servers, no errors.
+
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
 
 ## Status: LIVE on Railway (deployed 2026-09-29 12:45 UTC, deployment d5338193) — `/setup channel` refuses channels the bot can't post in
 
@@ -284,6 +350,17 @@ mid-war. Deploy after the war (or when the owner says). 524 tests pass, ruff + m
 - Open: guild <TEST_GUILD_ID> (war row 3) hits Torn `error 5: Too many requests`
   every 2-3 min since ~12:11; not investigated yet.
 
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
+
 ## Status: LIVE on Railway (deployed 2026-09-24 18:32 UTC, commit cad5885) — `#target-board` ABROAD grouped by country + private country picker
 
 - **Why:** owner wanted each country as a header with its people under it, foldable, so
@@ -306,6 +383,17 @@ mid-war. Deploy after the war (or when the owner says). 524 tests pass, ruff + m
 - **Deploy check (18:32 UTC):** clean start — discord.ready, emoji reused, 10 commands synced in both servers, refresh jobs OK, no errors. No war on, so the board itself is untouched until the next one.
 - **Not yet seen live:** whether the 15 s board edit snaps an open drop-down shut. Check
   in the Tue 29 Sep war; if it's annoying, only re-send the view when choices change.
+
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
 
 ## Status: LIVE on Railway (deployed 2026-09-24 11:26 UTC, commit dbffe9a) — `#target-board` warns when enemies heal out of hospital early
 
@@ -343,6 +431,17 @@ mid-war. Deploy after the war (or when the owner says). 524 tests pass, ruff + m
   "maximum number of running instances reached" (a refresh taking over 15 s — then
   the board just updates every other tick; raise the interval if it is constant).
 
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
+
 ## Status: LIVE on Railway (deployed 2026-09-22 22:00 UTC, commit c45bd4a) — `#enemy-activity`: when the enemy is busy / quiet
 
 - **Why:** replaces FFScouter premium's Activity Tracker (user letting premium lapse 22 Oct).
@@ -365,6 +464,17 @@ mid-war. Deploy after the war (or when the owner says). 524 tests pass, ruff + m
   **Check on Tue 29 Sep** once `🕒-enemy-activity` appears: @everyone must have Send ✗.
   If it ever comes out unlocked (log `gateway.channel_lock_not_copied`): channel settings
   -> Permissions -> "Sync now" with the category.
+
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
 
 ## Status: LIVE on Railway (deployed 2026-09-22, commit 0fd5b67) — the bot's own landing windows (FFScouter premium no longer needed)
 
@@ -397,6 +507,17 @@ mid-war. Deploy after the war (or when the owner says). 524 tests pass, ruff + m
 - **Next:** after deploy, compare `flight_records` against the table monthly (the log
   line `roster.flight_recorded` has minutes + method); add real WLT figures.
 
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
+
 ## Status: LIVE on Railway (deployed 2026-09-22, commit 0fd5b67) — FFScouter premium landing windows on `#target-board` (now gap-filler only)
 
 - **What:** enemies in the air show FFScouter Flight Tracker's landing window
@@ -417,6 +538,17 @@ mid-war. Deploy after the war (or when the owner says). 524 tests pass, ruff + m
 - **Not done (next):** `/targets` (the slash command) reads from the DB so it does not
   show 🎯 windows — only the `#target-board` channel does. Activity Tracker
   (`/activity/*`, "when is this enemy usually online") is a possible v2.
+
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
 
 ## Status: LIVE on Railway (deployed 2026-09-21, commit b5b3414) — live score box in `#war-information`
 
@@ -445,6 +577,17 @@ Owner asked for a small box in the war information showing both factions' curren
 - **Known gap:** if the bot restarts *after* a war ended but before its final score posted, the box keeps the last live
   score (the pending set is lost). Rare; fix would be storing the final score on the `wars` row.
 
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
+
 ## Status: LIVE on Railway (deployed 2026-09-20, commit a1d6a13) — chain number + gold milestone boxes in `#war-log`
 
 **Deploy verified 2026-09-20:** deployment `c66dc90e` SUCCESS; startup logs clean; right after start
@@ -466,6 +609,17 @@ Owner asked where hits are logged, and for the chain to be counted with mileston
   so a long fight can show one line out of chain order (500 shown just before 499). Cosmetic; left as is.
 - Only hits posted **after** the deploy get this; old lines are not edited. 351 tests pass (7 new); ruff + mypy
   clean; switching the milestone list off fails 4 tests.
+
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
 
 ## Status: LIVE on Railway (deployed 2026-09-20, commit 4bd03bf) — online players highlighted on `#target-board`
 
@@ -495,6 +649,17 @@ kind of line (available, hospital, abroad, flying); the footer explains `⚡ = o
   reading the label / `/targets` forgets it) each fail a test.
 - Not seen by eye in Discord: how the bold + ⚡ reads.
 
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
+
 ## Status: LIVE on Railway (deployed 2026-09-20, commit 87d8ec4) — `#target-board` is ONE box (not two)
 
 **Deploy verified 2026-09-20:** deployment `19a5b13a` SUCCESS; clean startup; `war.targets_published` for all 49
@@ -513,6 +678,17 @@ sizes quoted in the entries below.
 - `/targets` uses the same board. 336 tests pass; ruff + mypy clean; three deliberate breaks (no
   description / field / total limit) each fail a test.
 - **Not seen by eye in Discord:** how the small gap between the description and the field looks.
+
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
 
 ## Status: LIVE on Railway (deployed 2026-09-20, commit e1275e9) — abroad names on `#target-board` are clickable too
 
@@ -534,6 +710,17 @@ Torn only lets you attack someone abroad if you are in the same country — the 
 - 336 tests pass; ruff + mypy clean; two deliberate breaks (abroad not clickable / everyone clickable) each
   fail a test.
 
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
+
 ## Status: LIVE on Railway (deployed 2026-09-20, commit a9564c2) — attack-link fix + `#enemy-stats` as one list
 
 - **Deploy verified 2026-09-20:** deployment `0d1443a5` SUCCESS; clean startup; `war.published` and
@@ -554,6 +741,17 @@ Torn only lets you attack someone abroad if you are in the same country — the 
   that would overflow Discord's limit is split. Same change applies to `/roster`.
 - 334 tests pass; ruff + mypy clean; three deliberate breaks (old split, no split guard, old link)
   each fail a test.
+
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
 
 ## Status: LIVE on Railway (deployed 2026-09-20, commit b1f7aa7) — `#target-board` is now ONE live list (available / hospital / flights)
 
@@ -599,6 +797,17 @@ attacked, who leaves hospital and when, who is flying where and when they land.
   changed. Saving only when a status changes would cut it sharply (not measured); worth doing
   before the database plan's size limit is close.
 
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
+
 ## Status: LIVE on Railway (deployed 2026-09-20, commit c7cea8c) — `#enemy-stats` no longer shows player status
 
 Owner: the status shown per enemy in `#enemy-stats` was a snapshot from the last
@@ -614,6 +823,17 @@ refresh and read as out of date. Removed the `ST` column (OK/HOSP/JAIL/TRVL) fro
 - **Deploy verified 2026-09-20:** deployment `6fa7c2bc` SUCCESS; startup logs clean;
   `war.published players=49` logged twice right after start (the stats message was re-rendered
   with the new code). Not checked by eye in Discord — look at `#enemy-stats` to confirm.
+
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
 
 ## Status: LIVE on Railway (deployed 2026-09-19, commit 073ce09) — `RW: yes/no` in the war log + a paste-ready hits file for the payout sheet
 
@@ -670,6 +890,17 @@ war). Its raw-data block is columns A-G: `Attacker, Defender, Result, Respect,
 - **Not done:** the per-member half of the sheet (pay maths) — admins keep doing that
   in the sheet. Only the raw A-G paste is produced.
 
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
+
 ## Status: LIVE on Railway (deployed 2026-09-19, commit 3ed6758) — new wars reuse one category + channels (so a manual lock persists)
 
 The owner wants War Information / Enemy Stats / Target Board / War Log bot-only.
@@ -696,6 +927,17 @@ bot now keeps using it:
   reuse tests fail when the reuse is switched off. Not exercised against live
   Discord (it only triggers when the *next* war starts).
 - The live war's category already exists in the DB, so the next war will reuse it.
+
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
 
 ## Status: LIVE on Railway (deployed 2026-09-19, commit 3ed6758) — scoreboard also attached as a downloadable spreadsheet
 
@@ -730,6 +972,17 @@ Google Sheets (File -> Import -> Upload) or Excel.
 - 246 tests pass (14 new: CSV content/formula safety/filename, attachment only
   on the scoreboard message, gateway fallback); ruff + mypy clean. CSV built from
   the live war's real data (13 players).
+
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
 
 ## Status: LIVE on Railway — new: end-of-war scoreboard in `#war-log`
 
@@ -767,6 +1020,17 @@ a win, red for a loss, grey otherwise.
 - 232 tests pass (22 new in `tests/test_war_summary.py`); ruff + mypy clean.
   Rendered from the live war's real data (12 players, 243 hits; columns add up)
   with a throwaway DB — nothing posted to Discord.
+
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
 
 ## Status: LIVE on Railway — new: `#war-log` now lists every hit our faction makes
 
@@ -814,6 +1078,17 @@ posts **every hit our faction makes**, colour-coded — **green** for war hits,
   leaderboard could be built from `war_hits`; the two older `_as_int` copies in
   `faction.py`/`warfare.py` could switch to the new `app/utils/parsing.as_int`.
 
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
+
 ## Status: LIVE on Railway — post-launch fix: `#target-board` now shows battle stats
 
 From live use: `#target-board` listed rank/level/score/priority/status for
@@ -830,6 +1105,17 @@ did — `load_target_view` just never had it). `target_board_embed` gained
 test_summary.py` (new file — this read-path had no test coverage at all
 before), plus regression tests in `test_embeds.py` and
 `test_target_service.py`. 174 tests pass; ruff + mypy clean.
+
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
 
 ## Status: LIVE on Railway — post-launch fix: `#enemy-stats` / `#target-board` no longer truncate
 
@@ -856,6 +1142,17 @@ reproducing the exact 49-row cutoff) plus a `WarBoard` case proving a
 refresh that shrinks from 2 pages to 1 replaces the message's embeds rather
 than leaving a stale second page. 170 tests pass; ruff + mypy clean.
 
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
+
 ## Status: LIVE on Railway — post-launch fix: merged `#enemy-roster` into `#enemy-stats`
 
 From live use: `#enemy-stats` was a dead channel — reserved in
@@ -879,6 +1176,17 @@ any already-deployed DB just keeps an unused orphan column). Per-war
 category + channel count is now 4, not 5. 163 tests pass (`test_war_channels.py`
 updated to match). `/stats <player>` is unaffected — separate code path,
 untouched.
+
+## 2026-12-19: database moved to the Pi (read this first)
+
+- Deployed `main` (dead-key removal + `/setup terms`). Database is now Postgres 17
+  in `docker-compose.pi.yml`; row counts matched Supabase at cutover. Supabase
+  is kept untouched as a spare and will pause by itself.
+- Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
+  Old Pi settings are in `.env.supabase-backup`.
+- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
+  ("maximum number of running instances reached"). Root cause unknown; look for
+  calls with no time limit. The Supabase details further down are history.
 
 ## Status: LIVE on Railway
 
