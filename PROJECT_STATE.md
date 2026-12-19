@@ -10,6 +10,8 @@ architectural change.
   is kept untouched as a spare and will pause by itself.
 - Nightly backup `deploy/backup-db.sh` (cron 04:30, 14 days); one restore tested.
   Old Pi settings are in `.env.supabase-backup`.
+  Going back means restoring that file and resuming Supabase, whose data stops
+  at the 19 Dec switch.
 - **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
   ("maximum number of running instances reached"). Root cause unknown; look for
   calls with no time limit. The Supabase details further down are history.
