@@ -1,8 +1,7 @@
-# Raspberry Pi / home-server deployment that keeps the existing Supabase database.
+# Raspberry Pi / home-server deployment: the bot and its own Postgres, both free.
 #
-# Unlike docker-compose.yml (bot + its own empty Postgres), this runs the bot only
-# and takes DATABASE_URL from .env, so every server's /setup, war history and spy
-# reports carry over. Start with:
+# Needs POSTGRES_PASSWORD in .env, and DATABASE_URL pointing at the "postgres"
+# service. No database port is published. Start with:
 #
 #   docker compose -f docker-compose.pi.yml up -d --build
 #
@@ -15,10 +14,13 @@ services:
     env_file: .env           # DISCORD_TOKEN, CONFIG_ENCRYPTION_KEY, DATABASE_URL, ...
     environment:
       LOG_FORMAT: json
+    depends_on:
+      postgres:
+        condition: service_healthy
     # Use public DNS directly. The Pi's own DNS setup has changed over time
-    # (AdGuard Home was removed on 2026-11-22), and when the container
-    # inherited a dead resolver it could no longer find the Supabase database,
-    # so war detection silently stopped.
+    # (AdGuard Home was removed on 2026-11-22), and a dead resolver inside the
+    # container silently stopped war detection. Service names such as
+    # "postgres" are still resolved by Docker.
     dns:
       - 1.1.1.1
       - 8.8.8.8
@@ -33,6 +35,28 @@ services:
         max-size: "10m"
         max-file: "3"
 
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: torn
+      # No default on purpose: this file is public.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: torn_war_intel
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U torn -d torn_war_intel"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
 volumes:
   bot_data:
   bot_config:
+  pg_data:
