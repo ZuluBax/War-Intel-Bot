@@ -12,9 +12,13 @@ architectural change.
   Old Pi settings are in `.env.supabase-backup`.
   Going back means restoring that file and resuming Supabase, whose data stops
   at the 19 Dec switch.
-- **Open:** scheduled jobs hung from 10 Dec 11:47 UTC until the 19 Dec restart
-  ("maximum number of running instances reached"). Root cause unknown; look for
-  calls with no time limit. The Supabase details further down are history.
+- **10 to 19 Dec freeze** ("maximum number of running instances reached"):
+  asyncpg waits forever on a connection that has gone silent, even with
+  `command_timeout` (it waits for its own cancel to be answered). Reproduced
+  with a relay that stops passing data. That this is what happened on 10 Dec is
+  likely, not proven. Fix: queries limited to 60 s, and a scheduled job running
+  over 30 minutes logs `scheduler.job_stuck` and exits so Docker restarts the bot.
+  The Supabase details further down are history.
 
 ## Status: LIVE on Raspberry Pi 5 (since 2026-11-10 08:47 UTC, commit at `master` 10 Nov) — Railway retired
 

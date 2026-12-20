@@ -27,6 +27,8 @@ from app.utils.logging import get_logger
 
 logger = get_logger(__name__)
 
+_QUERY_TIMEOUT_SECONDS = 60
+
 
 def _ensure_sqlite_dir(database_url: str) -> None:
     """Create the parent directory for a file-backed SQLite database.
@@ -108,7 +110,16 @@ class Database:
         # pre-ping so a dropped connection is detected before a query fails.
         engine_kwargs: dict[str, object] = {"echo": False, "future": True}
         if not settings.is_sqlite:
-            engine_kwargs.update(pool_size=5, max_overflow=5, pool_pre_ping=True)
+            # pre-ping does not help with a link that has gone silent: the ping
+            # itself waits. asyncpg has no query time limit unless given one. The limit
+            # covers slow queries only: on a silent link the driver then waits for its
+            # cancel to be answered, which the scheduler's job limit handles.
+            engine_kwargs.update(
+                pool_size=5,
+                max_overflow=5,
+                pool_pre_ping=True,
+                connect_args={"command_timeout": _QUERY_TIMEOUT_SECONDS},
+            )
         self._engine: AsyncEngine = create_async_engine(settings.database_url, **engine_kwargs)
         self._session_factory: async_sessionmaker[AsyncSession] = async_sessionmaker(
             self._engine, expire_on_commit=False, autoflush=False

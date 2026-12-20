@@ -312,6 +312,7 @@ docker compose -f docker-compose.pi.yml start bot
 
 | Symptom | Fix |
 |---|---|
+| Bot restarts and logs `scheduler.job_stuck` | A scheduled job ran for over 30 minutes, so the bot exited on purpose and Docker restarted it. Check the lines before it; repeats mean the database or network is unreachable. |
 | Bot offline in Discord | `docker compose ps` — is `bot` running? `docker compose logs bot` for why it exited. |
 | `Cannot start - these must be set` | `DISCORD_TOKEN` missing from `.env`. |
 | `crypto.key_generated` warning every restart | `CONFIG_ENCRYPTION_KEY` not set and the `bot_config` volume isn't persisting. Set the key in `.env`. |
